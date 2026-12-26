@@ -38,24 +38,24 @@ I tested it with `wazuh-logtest`, then with a real login. Root password login wa
 (screenshot/01-rule.png)
 
 **Logtest output**
-![Logtest output] Output with id: '100010'
-(screenshot/02-logtest.png)
+Output with id: '100010'
+![Logtest output](screenshot/02-logtest.png)
 
 **Agent active**
-![Agent active] Ubuntu agent Active
-(screenshot/03-agent-active.png)
+ Ubuntu agent Active
+![Agent active](screenshot/03-agent-active.png)
 
 **SSH login from Windows**
-![SSH login] PowerShell with the root@Ubuntu prompt
-(screenshot/04-ssh-login.png)
+PowerShell with the root@Ubuntu prompt
+![SSH login](screenshot/04-ssh-login.png)
 
 **Alert list**
-![Alert list] rule.id: 100010 results
-(screenshot/05-alert-list.png)
+rule.id: 100010 results
+![Alert list](screenshot/05-alert-list.png)
 
 **Alert details**
-![Alert details] agent.name, data.srcip, data.dstuser
-(screenshot/06-alert-details.png)
+agent.name, data.srcip, data.dstuser
+![Alert details](screenshot/06-alert-details.png)
 
 ## Problems I fixed
 
