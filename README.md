@@ -34,8 +34,8 @@ I tested it with `wazuh-logtest`, then with a real login. Root password login wa
 ### Screenshots
 
 **Rule**
-![Rule] Rule with $(srcip) and authentication_success
-(screenshot/01-rule.png)
+Rule with $(srcip) and authentication_success
+![Rule](screenshot/01-rule.png)
 
 **Logtest output**
 Output with id: '100010'
