@@ -1,0 +1,22 @@
+<!-- Local rules -->
+
+<!-- Custom rules for the Wazuh Detection Lab -->
+
+<group name="local,syslog,sshd,">
+
+  <!-- Sample log
+  
+  Dec 26 16:30:02 host sshd[1234]: Accepted password for root from 192.168.1.50 port 50000 ssh2
+  -->
+  <rule id="100010" level="8">
+    <if_sid>5715</if_sid>
+    <user>root</user>
+    <description>SSH root login success from $(srcip)</description>
+    <mitre>
+    <id>T1078</id>
+    <id>T1021.004</id>
+    </mitre>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
