@@ -34,22 +34,28 @@ I tested it with `wazuh-logtest`, then with a real login. Root password login wa
 ### Screenshots
 
 **Rule**
-![Rule](screenshot/01-rule.png)
+![Rule] Rule with $(srcip) and authentication_success
+(screenshot/01-rule.png)
 
 **Logtest output**
-![Logtest output](screenshot/02-logtest.png)
+![Logtest output] Output with id: '100010'
+(screenshot/02-logtest.png)
 
 **Agent active**
-![Agent active](screenshot/03-agent-active.png)
+![Agent active] Ubuntu agent Active
+(screenshot/03-agent-active.png)
 
 **SSH login from Windows**
-![SSH login](screenshot/04-ssh-login.png)
+![SSH login] PowerShell with the root@Ubuntu prompt
+(screenshot/04-ssh-login.png)
 
 **Alert list**
-![Alert list](screenshot/05-alert-list.png)
+![Alert list] rule.id: 100010 results
+(screenshot/05-alert-list.png)
 
 **Alert details**
-![Alert details](screenshot/06-alert-details.png)
+![Alert details] agent.name, data.srcip, data.dstuser
+(screenshot/06-alert-details.png)
 
 ## Problems I fixed
 
