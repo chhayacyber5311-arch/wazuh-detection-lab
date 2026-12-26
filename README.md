@@ -34,22 +34,22 @@ I tested it with `wazuh-logtest`, then with a real login. Root password login wa
 ### Screenshots
 
 **Rule**
-![Rule](screenshots/01-rule.png)
+![Rule](screenshot/01-rule.png)
 
 **Logtest output**
-![Logtest output](screenshots/02-logtest.png)
+![Logtest output](screenshot/02-logtest.png)
 
 **Agent active**
-![Agent active](screenshots/03-agent-active.png)
+![Agent active](screenshot/03-agent-active.png)
 
 **SSH login from Windows**
-![SSH login](screenshots/04-ssh-login.png)
+![SSH login](screenshot/04-ssh-login.png)
 
 **Alert list**
-![Alert list](screenshots/05-alert-list.png)
+![Alert list](screenshot/05-alert-list.png)
 
 **Alert details**
-![Alert details](screenshots/06-alert-details.png)
+![Alert details](screenshot/06-alert-details.png)
 
 ## Problems I fixed
 
