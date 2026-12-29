@@ -16,7 +16,7 @@
     <id>T1078</id>
     <id>T1021.004</id>
     </mitre>
-    <group>authentication_failed,pci_dss_10.2.5,</group>
+    <group>authentication_success,pci_dss_10.2.5,</group>
   </rule>
 
 </group>
