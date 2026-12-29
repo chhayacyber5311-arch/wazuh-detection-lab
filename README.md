@@ -86,9 +86,37 @@ Rule 100012
 
 Alert 100012
 
-## Problems I fixed
+## Custom rules: login after SSH brute force (100001, 100002, 100016)
+
+These three rules work together to spot a password attack that succeeds.
+
+Rule	Level	Job
+100001	5	Catches each failed SSH password (default rule 5760)
+100002	10	Fires on repeated failures from one IP within 120 seconds
+100016	13	Fires when that IP then logs in successfully within 300 seconds
+
+## MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Accounts).
+
+## Test: from Windows, entered several wrong passwords for vboxuser on Ubuntu, then the correct one.
+
+## Incident report: [SSH login after brute force](reports/incident-002-ssh-bruteforce.md)
+
+![Alert 100002](screenshot/15-alert-100002.png)
+
+![Alert 100016](screenshot/16-alert-100016.png)
+
+## Brute force rules
+
+Alert 100002
+
+Alert 100016
+
+## Brute force to login sequence
+
+# Problems I fixed
 Dashboard not opening: wrong static IP, on a different network
 Agent not registered after snapshot restore: re-registered with agent-auth
+Defender blocked the Atomic Red Team installer: [how you got past it]
 Ubuntu had no SSH service: installed openssh-server
 Root SSH login denied with the correct password: PermitRootLogin had to be set to yes
 Source IP missing from the alert: I had typed $(scrip) instead of $(srcip)
@@ -101,4 +129,4 @@ How a custom rule builds on a default rule with if_sid
 
 ## Next
 More ATT&CK techniques
-SSH brute force detection rule
+Rules for sudo use, critical file changes and web scanning
