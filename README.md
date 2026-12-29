@@ -70,23 +70,35 @@ Raises an alert when one source IP repeatedly tries to log in with usernames tha
 ![Alert 100011](screenshot/08-alert-100011.png)
 ![Alert 100011](screenshot/09-alert-100011.png)
 
-## Problems I fixed
+## Custom rule: new Linux user created (100012)
 
-- Dashboard not opening: wrong static IP, on a different network
-- Agent not registered after snapshot restore: re-registered with agent-auth
-- Defender blocked the Atomic Red Team installer: [how you got past it]
-- Ubuntu had no SSH service: installed `openssh-server`
-- Root SSH login denied with the correct password: `PermitRootLogin` had to be set to `yes`
-- Source IP missing from the alert: I had typed `$(scrip)` instead of `$(srcip)`
+Raises an alert when a new account is created on the Ubuntu endpoint. It builds on the default rule 5902. MITRE ATT&CK: T1136.001 (Create Account: Local Account).
+
+**Test:** ran `sudo useradd demo_user` on Ubuntu.
+
+Incident report: [New Linux user created](reports/incident-001-new-user.md)
+
+![Rule 100012](screenshots/01-rule-100012.png)
+
+![Alert 100012](screenshots/12-alert-100012.png)
+
+Rule 100012
+
+Alert 100012
+
+## Problems I fixed
+Dashboard not opening: wrong static IP, on a different network
+Agent not registered after snapshot restore: re-registered with agent-auth
+Ubuntu had no SSH service: installed openssh-server
+Root SSH login denied with the correct password: PermitRootLogin had to be set to yes
+Source IP missing from the alert: I had typed $(scrip) instead of $(srcip)
 
 ## What I learned
-
-- How VirtualBox Bridged and Host-only networks differ, and why a wrong static IP broke my dashboard access
-- A running agent service doesn't mean it's connected; it also has to be registered with the server
-- Attack logs show up on the target machine, so filtering by the wrong agent can hide them
-- How a custom rule builds on a default rule with `if_sid`
+How VirtualBox Bridged and Host-only networks differ, and why a wrong static IP broke my dashboard access
+A running agent service doesn't mean it's connected; it also has to be registered with the server
+Attack logs show up on the target machine, so filtering by the wrong agent can hide them
+How a custom rule builds on a default rule with if_sid
 
 ## Next
-
-- More ATT&CK techniques
-- SSH brute force detection rule
+More ATT&CK techniques
+SSH brute force detection rule
