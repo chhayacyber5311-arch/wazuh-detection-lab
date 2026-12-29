@@ -67,7 +67,7 @@ Raises an alert when one source IP repeatedly tries to log in with usernames tha
 **Possible false positives:** a user or script repeatedly using a mistyped username.
 
 ![Rule 100011](screenshots/07-rule-100011.png)
-![Rule 100011](screenshots/08-rule-100011.png)
+![Alert 100011](screenshots/08-alert-100011.png)
 ![Alert 100011](screenshots/09-alert-100011.png)
 
 ## Problems I fixed
