@@ -105,9 +105,9 @@ MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Accounts).
 
 Incident report: [SSH login after brute force](reports/incident-002-ssh-bruteforce.md)
 
-![Alert 100002](screenshot/15-alert-100002.png)
+![Alert 100002](screenshot/13-alert-100002.png)
 
-![Alert 100016](screenshot/16-alert-100016.png)
+![Alert 100016](screenshot/14-alert-100016.png)
 
 ## Problems I fixed
 
