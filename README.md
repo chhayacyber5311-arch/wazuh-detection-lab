@@ -34,41 +34,56 @@ I tested it with `wazuh-logtest`, then with a real login. Root password login wa
 ### Screenshots
 
 **Rule**
-Rule with $(srcip) and authentication_success
 ![Rule](screenshot/01-rule.png)
 
 **Logtest output**
-Output with id: '100010'
 ![Logtest output](screenshot/02-logtest.png)
 
 **Agent active**
- Ubuntu agent Active
 ![Agent active](screenshot/03-agent-active.png)
 
 **SSH login from Windows**
-PowerShell with the root@Ubuntu prompt
 ![SSH login](screenshot/04-ssh-login.png)
 
 **Alert list**
-rule.id: 100010 results
 ![Alert list](screenshot/05-alert-list.png)
 
 **Alert details**
-agent.name, data.srcip, data.dstuser
 ![Alert details](screenshot/06-alert-details.png)
+
+## Custom rule: repeated invalid SSH users (100011)
+
+Rule file: [rules/local_rules.xml](rules/local_rules.xml)
+
+Raises an alert when one source IP repeatedly tries to log in with usernames that don't exist. It counts matches of the default rule 5710 (login attempt with a non-existent user) from the same IP within 120 seconds.
+
+| Setting | Value |
+|---|---|
+| Level | 10 |
+| MITRE ATT&CK | T1110 (Brute Force) |
+
+**Test:** ran `ssh fakeuser@<ubuntu-ip>` several times from Windows-vm with wrong passwords, then searched `rule.id: 100011` in Threat Hunting.
+
+**Possible false positives:** a user or script repeatedly using a mistyped username.
+
+![Rule 100011](screenshots/07-rule-100011.png)
+![Rule 100011](screenshots/08-rule-100011.png)
+![Alert 100011](screenshots/09-alert-100011.png)
 
 ## Problems I fixed
 
 - Dashboard not opening: wrong static IP, on a different network
 - Agent not registered after snapshot restore: re-registered with agent-auth
-- Defender blocked the Atomic Red Team installer: updated windows-VM temporary protection setting off
+- Defender blocked the Atomic Red Team installer: [how you got past it]
 - Ubuntu had no SSH service: installed `openssh-server`
 - Root SSH login denied with the correct password: `PermitRootLogin` had to be set to `yes`
+- Source IP missing from the alert: I had typed `$(scrip)` instead of `$(srcip)`
 
 ## What I learned
 
 - How VirtualBox Bridged and Host-only networks differ, and why a wrong static IP broke my dashboard access
 - A running agent service doesn't mean it's connected; it also has to be registered with the server
+- Attack logs show up on the target machine, so filtering by the wrong agent can hide them
 - How a custom rule builds on a default rule with `if_sid`
 
 ## Next
