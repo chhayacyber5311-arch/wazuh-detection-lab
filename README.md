@@ -7,7 +7,7 @@ A home lab to simulate attacks on Windows and Linux and detect them with Wazuh S
 | Machine | Role |
 |---|---|
 | Wazuh v4.14.11 server (OVA) | Manager and dashboard |
-| Windows 11 endpoint | Wazuh agent and Sysmon; runs Atomic Red Team; source of SSH logins |
+| Windows 11 endpoint | Wazuh agent and Sysmon; source of SSH logins |
 | Ubuntu Server 24.04.5 endpoint | Wazuh agent and SSH server; target of SSH logins |
 
 - All machines run on VirtualBox
