@@ -37,6 +37,6 @@ It was authorised because I ran the test myself from my own Windows 11 lab VM (1
 - Escalate with the timeline and evidence
 
 ## Evidence
-![Alert 100002](../screenshot/15-alert-100002.png)
+![Alert 100002](../screenshot/13-alert-100002.png)
 
-![Alert 100016](../screenshot/16-alert-100016.png)
+![Alert 100016](../screenshot/14-alert-100016.png)
