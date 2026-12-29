@@ -85,10 +85,6 @@ Incident report: [New Linux user created](reports/incident-001-new-user.md)
 
 ![Alert 100012](screenshot/12-alert-100012.png)
 
-Rule 100012
-
-Alert 100012
-
 ## Custom rules: login after SSH brute force (100001, 100002, 100016)
 
 These three rules work together to spot a password attack that succeeds.
