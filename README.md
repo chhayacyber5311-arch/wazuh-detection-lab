@@ -78,7 +78,7 @@ Raises an alert when a new account is created on the Ubuntu endpoint. It builds 
 
 Incident report: [New Linux user created](reports/incident-001-new-user.md)
 
-![Rule 100012](screenshots/01-rule-100012.png)
+![Rule 100012](screenshots/11-rule-100012.png)
 
 ![Alert 100012](screenshots/12-alert-100012.png)
 
