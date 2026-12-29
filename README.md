@@ -17,9 +17,10 @@ A home lab to simulate attacks on Windows and Linux and detect them with Wazuh S
 
 | Endpoint | Test | What I did | What Wazuh showed |
 |---|---|---|---|
-| Windows | T1053.005 (Scheduled Task) | Ran Atomic Red Team test 1, then cleanup | [alert name, rule ID] |
-| Server | Failed SSH logins | 3 wrong passwords from Windows to the server | [alert name, rule ID] |
-| Ubuntu | SSH root login | Logged in as root from Windows | SSH root login success, rule 100010 (custom) |
+| Ubuntu | SSH root login | Logged in as root over SSH from the Ubuntu VM itself | SSH root login success, rule 100010 (custom) |
+| Ubuntu | Repeated invalid users | Tried `fakeuser` from Windows | Rule 100011 (custom) |
+| Ubuntu | New user | `sudo useradd demo_user` | Rule 100012 (custom) |
+| Ubuntu | Login after brute force | Wrong passwords, then the correct one, from Windows | Rules 100002 and 100016 (custom) |
 
 ## Custom rule: SSH root login (100010)
 
@@ -28,6 +29,8 @@ Rule file: [rules/local_rules.xml](rules/local_rules.xml)
 It is checked after the default rule 5715 (SSH authentication success) matches, and fires only when the user is `root`.
 
 I tested it with `wazuh-logtest`, then with a real login. Root password login was enabled temporarily for this test.
+
+The 100010 alert shown here is from a login on the Ubuntu VM itself (source `127.0.0.1`). My root login from Windows followed several failed attempts, and Wazuh's default rule 40112 (multiple authentication failures followed by a success) matched it instead.
 
 **Possible false positives:** approved admin or backup jobs that log in as `root`.
 
@@ -90,43 +93,38 @@ Alert 100012
 
 These three rules work together to spot a password attack that succeeds.
 
-Rule	Level	Job
-100001	5	Catches each failed SSH password (default rule 5760)
-100002	10	Fires on repeated failures from one IP within 120 seconds
-100016	13	Fires when that IP then logs in successfully within 300 seconds
+| Rule | Level | Job |
+|---|---|---|
+| 100001 | 5 | Catches each failed SSH password (default rule 5760) |
+| 100002 | 10 | Fires on repeated failures from one IP within 120 seconds |
+| 100016 | 13 | Fires when that IP then logs in successfully within 300 seconds |
 
-## MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Accounts).
+MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Accounts).
 
-## Test: from Windows, entered several wrong passwords for vboxuser on Ubuntu, then the correct one.
+**Test:** from Windows, entered several wrong passwords for `vboxuser` on Ubuntu, then the correct one.
 
-## Incident report: [SSH login after brute force](reports/incident-002-ssh-bruteforce.md)
+Incident report: [SSH login after brute force](reports/incident-002-ssh-bruteforce.md)
 
 ![Alert 100002](screenshot/15-alert-100002.png)
 
 ![Alert 100016](screenshot/16-alert-100016.png)
 
-## Brute force rules
+## Problems I fixed
 
-Alert 100002
-
-Alert 100016
-
-## Brute force to login sequence
-
-# Problems I fixed
-Dashboard not opening: wrong static IP, on a different network
-Agent not registered after snapshot restore: re-registered with agent-auth
-Defender blocked the Atomic Red Team installer: [how you got past it]
-Ubuntu had no SSH service: installed openssh-server
-Root SSH login denied with the correct password: PermitRootLogin had to be set to yes
-Source IP missing from the alert: I had typed $(scrip) instead of $(srcip)
+- Dashboard not opening: wrong static IP, on a different network
+- Agent not registered after snapshot restore: re-registered with agent-auth
+- Ubuntu had no SSH service: installed `openssh-server`
+- Root SSH login denied with the correct password: `PermitRootLogin` had to be set to `yes`
+- Source IP missing from the alert: I had typed `$(scrip)` instead of `$(srcip)`
 
 ## What I learned
-How VirtualBox Bridged and Host-only networks differ, and why a wrong static IP broke my dashboard access
-A running agent service doesn't mean it's connected; it also has to be registered with the server
-Attack logs show up on the target machine, so filtering by the wrong agent can hide them
-How a custom rule builds on a default rule with if_sid
+
+- How VirtualBox Bridged and Host-only networks differ, and why a wrong static IP broke my dashboard access
+- A running agent service doesn't mean it's connected; it also has to be registered with the server
+- Attack logs show up on the target machine, so filtering by the wrong agent can hide them
+- How a custom rule builds on a default rule with `if_sid`
 
 ## Next
-More ATT&CK techniques
-Rules for sudo use, critical file changes and web scanning
+
+- More ATT&CK techniques
+- Rules for sudo use, critical file changes and web scanning
